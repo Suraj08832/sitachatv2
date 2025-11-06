@@ -111,8 +111,9 @@ buttons = [
 
 
 HELP_STRINGS = """```
-❖ ʜєʟᴩ & ᴄσϻϻᴧηᴅs ❖```
-**ᴄʜσσsє ᴛʜє ᴄᴧᴛєɢσʀʏ ғσʀ ᴡʜɪᴄʜ ʏσυ ᴡᴧηηᴧ ɢєᴛ ʜєʟᴩ**
+❖ ʜєʟᴩ ᴍᴀɪη ᴍєηυ ❖```
+
+**⚙️ ᴄʜσσsє ᴧ ᴄᴧᴛєɢσʀʏ ᴛσ ʋɪєᴡ ᴄσϻϻᴧηᴅs**
 
 **❍ ᴄʟɪᴄᴋ ᴧ ᴄᴧᴛєɢσʀʏ ʙєʟσᴡ ᴛσ ʙʀσᴡsє ᴄσϻϻᴧηᴅs 📚
 ❍ ᴧʟʟ ᴄσϻϻᴧηᴅs υsє ᴛʜє / ᴩʀєғɪx 💬
@@ -120,6 +121,34 @@ HELP_STRINGS = """```
 
 ❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**
 """
+
+# ❖ ϻσᴅυʟє ᴄᴀᴛєɢσʀɪᴢᴀᴛɪσɴ ❖ - σʀɢᴀηɪᴢєᴅ ɪηᴛσ 3 ᴍᴀɪη ᴄᴀᴛєɢσʀɪєs
+# ⚙️ ᴄϻᴅ ϻσᴅυʟєs ⚙️
+CMD_MODULES = [
+    "admin", "bans", "muting", "locks", "blacklist", "blacklistusers", 
+    "blacklist_stickers", "warns", "purge", "cleaner", "pin", "disable",
+    "reports", "global_bans", "antiflood"
+]
+
+# ⚙️ ϻᴀηᴀɢєϻєηᴛ ϻσᴅυʟєs ⚙️
+MANAGEMENT_MODULES = [
+    "approve", "backups", "rules", "notes", "cust_filters", "connection",
+    "welcome", "log_channel", "reporting", "feds", "modules"
+]
+
+# 🔥 ᴀᴅᴠᴀηᴄєᴅ ϻσᴅυʟєs 🔥
+ADVANCED_MODULES = [
+    "nsfw", "shell", "eval", "dev", "debug", "dbcleanup", "remote_cmds"
+]
+
+# 🎮 ɢᴀϻєs & ғυη ϻσᴅυʟєs 🎮
+GAMES_FUN_MODULES = [
+    "economy", "games", "anime", "fun", "quotly", "logomaker", 
+    "users", "userinfo", "sed", "math", "shippering", "truth_and_dare",
+    "wallpaper", "tagall", "speed_test", "gettime", "disasters",
+    "cricketscore", "currency_converter", "gtranslator", "wiki", "ud",
+    "reactions", "paste", "stickers", "ping", "misc"
+]
 
 
 
@@ -172,10 +201,93 @@ for module_name in ALL_MODULES:
         USER_SETTINGS[imported_module.__mod_name__.lower()] = imported_module
 
 
+# ❖ ʜєʟᴩєʀ ғυηᴄᴛɪσɴ ᴛσ ᴄʀєᴀᴛє ᴄᴀᴛєɢσʀʏ ʙυᴛᴛσɴs ᴡɪᴛʜ sᴛʏʟɪsʜ ғσɴᴛs - 3 ᴍᴀɪη ʙυᴛᴛσɴs ❖
+def get_category_buttons():
+    return [
+        [
+            InlineKeyboardButton("⚙️ ᴄϻᴅ & ϻᴀηᴀɢєϻєηᴛ ⚙️", callback_data="help_category_cmd_management"),
+            InlineKeyboardButton("🔥 ᴀᴅᴠᴀηᴄєᴅ 🔥", callback_data="help_category_advanced")
+        ],
+        [
+            InlineKeyboardButton("🎮 ɢᴀϻєs & ғυη 🎮", callback_data="help_category_games")
+        ],
+        [
+            InlineKeyboardButton("🏠 ʜσϻє 🏠", callback_data="sita_back")
+        ]
+    ]
+
+# ❖ ʜєʟᴩєʀ ғυηᴄᴛɪσɴ ᴛσ ɢєᴛ ϻσᴅυʟєs ʙʏ ᴄᴀᴛєɢσʀʏ ❖
+def get_modules_for_category(category):
+    # ❖ ᴄᴀᴛєɢσʀʏ ᴍᴀᴩ ϻᴀᴩᴩɪηɢ ❖
+    category_map = {
+        "cmd": CMD_MODULES,  # ⚙️ ᴄϻᴅ ϻσᴅυʟєs
+        "management": MANAGEMENT_MODULES,  # ⚙️ ϻᴀηᴀɢєϻєηᴛ ϻσᴅυʟєs
+        "cmd_management": CMD_MODULES + MANAGEMENT_MODULES,  # ⚙️ ᴄσᴍʙɪηєᴅ ᴄϻᴅ & ϻᴀηᴀɢєϻєηᴛ
+        "games": GAMES_FUN_MODULES,  # 🎮 ɢᴀϻєs & ғυη ϻσᴅυʟєs
+        "advanced": ADVANCED_MODULES  # 🔥 ᴀᴅᴠᴀηᴄєᴅ ϻσᴅυʟєs
+    }
+    
+    category_modules = category_map.get(category, [])
+    available_modules = {}
+    
+    # ❖ ᴛʀʏ ᴛσ ᴍᴀᴛᴄʜ ϻσᴅυʟє ηᴀᴍєs ᴡɪᴛʜ ʜєʟᴩᴀʙʟє ᴋєʏs ❖
+    for mod_name in category_modules:
+        # ❖ ᴛʀʏ єxᴀᴄᴛ ᴍᴀᴛᴄʜ ғɪʀsᴛ ❖
+        if mod_name.lower() in HELPABLE:
+            available_modules[mod_name.lower()] = HELPABLE[mod_name.lower()]
+        else:
+            # ❖ ᴛʀʏ ᴩᴀʀᴛɪᴀʟ ᴍᴀᴛᴄʜɪηɢ ғσʀ ᴄσᴍᴩσυηᴅ ηᴀᴍєs ❖
+            for key in HELPABLE.keys():
+                if mod_name.lower() in key or key in mod_name.lower():
+                    available_modules[key] = HELPABLE[key]
+    
+    return available_modules
+
+# ❖ ʜєʟᴩєʀ ғυηᴄᴛɪσɴ ᴛσ ᴄσɴʋєʀᴛ ᴛєxᴛ ᴛσ sᴛʏʟɪsʜ ғσηᴛ ❖
+def to_styled_font(text):
+    """Convert text to stylish font similar to ❖ ʟσᴄᴋs ❖"""
+    # ❖ ғσηᴛ ϻᴀᴩᴩɪηɢ ғσʀ sᴛʏʟɪsʜ ᴀᴩᴩєᴀʀᴀηᴄє (ᴍᴀᴛᴄʜɪηɢ ❖ ʟσᴄᴋs ❖ sᴛʏʟє) ❖
+    font_map = {
+        'a': 'ᴀ', 'b': 'ʙ', 'c': 'ᴄ', 'd': 'ᴅ', 'e': 'ᴇ', 'f': 'ғ', 'g': 'ɢ', 'h': 'ʜ', 'i': 'ɪ',
+        'j': 'ᴊ', 'k': 'ᴋ', 'l': 'ʟ', 'm': 'ᴍ', 'n': 'ɴ', 'o': 'σ', 'p': 'ᴩ', 'q': 'ϙ', 'r': 'ʀ',
+        's': 's', 't': 'ᴛ', 'u': 'ᴜ', 'v': 'ᴠ', 'w': 'ᴡ', 'x': 'x', 'y': 'ʏ', 'z': 'ᴢ',
+        'A': 'ᴀ', 'B': 'ʙ', 'C': 'ᴄ', 'D': 'ᴅ', 'E': 'ᴇ', 'F': 'ғ', 'G': 'ɢ', 'H': 'ʜ', 'I': 'ɪ',
+        'J': 'ᴊ', 'K': 'ᴋ', 'L': 'ʟ', 'M': 'ᴍ', 'N': 'ɴ', 'O': 'σ', 'P': 'ᴩ', 'Q': 'ϙ', 'R': 'ʀ',
+        'S': 'S', 'T': 'ᴛ', 'U': 'ᴜ', 'V': 'ᴠ', 'W': 'ᴡ', 'X': 'X', 'Y': 'ʏ', 'Z': 'ᴢ',
+        ' ': ' ', '/': '/', '&': '&', '-': '-', '_': '_'
+    }
+    return ''.join(font_map.get(char, char) for char in text)
+
+# ❖ ʜєʟᴩєʀ ғυηᴄᴛɪσɴ ᴛσ ᴄʀєᴀᴛє ϻσᴅυʟє ʙυᴛᴛσɴs ғσʀ ᴀ ᴄᴀᴛєɢσʀʏ ᴡɪᴛʜ sᴛʏʟєᴅ ғσɴᴛs ❖
+def create_module_buttons(category):
+    modules = get_modules_for_category(category)
+    buttons = []
+    
+    module_list = list(modules.items())
+    
+    # ❖ ᴄʀєᴀᴛє ʙυᴛᴛσɴs ɪη ʀσᴡs σғ 2 ❖
+    for i in range(0, len(module_list), 2):
+        row = []
+        for j in range(i, min(i + 2, len(module_list))):
+            mod_name, mod = module_list[j]
+            display_name = mod.__mod_name__
+            # ❖ υsє sᴛʏʟɪsʜ ғσηᴛ ғσʀ ʙυᴛᴛσɴ ᴛєxᴛ ❖
+            styled_name = to_styled_font(display_name)
+            row.append(InlineKeyboardButton(
+                f"• {styled_name} •",
+                callback_data=f"help_module({mod_name})"
+            ))
+        buttons.append(row)
+    
+    # ❖ ᴀᴅᴅ ʙᴀᴄᴋ ʙυᴛᴛσɴ ❖
+    buttons.append([InlineKeyboardButton("⬅️ ʙᴧᴄᴋ ⬅️", callback_data="help_back")])
+    
+    return buttons
+
 # do not async
 def send_help(chat_id, text, keyboard=None):
     if not keyboard:
-        keyboard = InlineKeyboardMarkup(paginate_modules(0, HELPABLE, "help"))
+        keyboard = InlineKeyboardMarkup(get_category_buttons())
     dispatcher.bot.send_message(
         chat_id=chat_id,
         text=text,
@@ -304,64 +416,65 @@ def error_callback(update: Update, context: CallbackContext):
 def help_button(update, context):
     query = update.callback_query
     mod_match = re.match(r"help_module\((.+?)\)", query.data)
-    prev_match = re.match(r"help_prev\((.+?)\)", query.data)
-    next_match = re.match(r"help_next\((.+?)\)", query.data)
+    category_match = re.match(r"help_category_(.+)", query.data)
     back_match = re.match(r"help_back", query.data)
 
     print(query.message.chat.id)
 
     try:
         if mod_match:
+            # Show specific module help
             module = mod_match.group(1)
-            text = (
-                "Here is the help for the *{}* module:\n".format(
-                    HELPABLE[module].__mod_name__
+            if module.lower() in HELPABLE:
+                mod_obj = HELPABLE[module.lower()]
+                styled_name = to_styled_font(mod_obj.__mod_name__)
+                text = f"```\n❖ {styled_name} ❖```\n\n{mod_obj.__help__}\n\n**❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**"
+                
+                query.message.edit_text(
+                    text=text,
+                    parse_mode=ParseMode.MARKDOWN,
+                    disable_web_page_preview=True,
+                    reply_markup=InlineKeyboardMarkup(
+                        [[InlineKeyboardButton(text="⬅️ ʙᴧᴄᴋ ⬅️", callback_data="help_back")]]
+                    ),
                 )
-                + HELPABLE[module].__help__
-            )
+
+        elif category_match:
+            # Show modules for the selected category
+            category = category_match.group(1)
+            
+            category_titles = {
+                "cmd_management": "```\n❖ ᴄϻᴅ & ϻᴀηᴀɢєϻєηᴛ ϻσᴅυʟєs ❖```\n\n**ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs ⚙️**\n\n**❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**",
+                "management": "```\n❖ ϻᴀηᴀɢєϻєηᴛ ϻσᴅυʟєs ❖```\n\n**ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs ⚙️**\n\n**❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**",
+                "games": "```\n❖ ɢᴀϻєs & ғυη ϻσᴅυʟєs ❖```\n\n**ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs 🎮**\n\n**❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**",
+                "advanced": "```\n❖ ᴀᴅᴠᴀηᴄєᴅ ϻσᴅυʟєs ❖```\n\n**ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs 🔥**\n\n**❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**",
+                "cmd": "```\n❖ ᴄϻᴅ ϻσᴅυʟєs ❖```\n\n**ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs ⚙️**\n\n**❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**"
+            }
+            
+            text = category_titles.get(category, HELP_STRINGS)
+            buttons = create_module_buttons(category)
+            
             query.message.edit_text(
                 text=text,
                 parse_mode=ParseMode.MARKDOWN,
                 disable_web_page_preview=True,
-                reply_markup=InlineKeyboardMarkup(
-                    [[InlineKeyboardButton(text="Back", callback_data="help_back")]]
-                ),
-            )
-
-        elif prev_match:
-            curr_page = int(prev_match.group(1))
-            query.message.edit_text(
-                text=HELP_STRINGS,
-                parse_mode=ParseMode.MARKDOWN,
-                reply_markup=InlineKeyboardMarkup(
-                    paginate_modules(curr_page - 1, HELPABLE, "help")
-                ),
-            )
-
-        elif next_match:
-            next_page = int(next_match.group(1))
-            query.message.edit_text(
-                text=HELP_STRINGS,
-                parse_mode=ParseMode.MARKDOWN,
-                reply_markup=InlineKeyboardMarkup(
-                    paginate_modules(next_page + 1, HELPABLE, "help")
-                ),
+                reply_markup=InlineKeyboardMarkup(buttons),
             )
 
         elif back_match:
+            # Go back to category selection
             query.message.edit_text(
                 text=HELP_STRINGS,
                 parse_mode=ParseMode.MARKDOWN,
-                reply_markup=InlineKeyboardMarkup(
-                    paginate_modules(0, HELPABLE, "help")
-                ),
+                disable_web_page_preview=True,
+                reply_markup=InlineKeyboardMarkup(get_category_buttons()),
             )
 
         # ensure no spinny white circle
         context.bot.answer_callback_query(query.id)
-        # query.message.delete()
 
-    except BadRequest:
+    except BadRequest as e:
+        print(f"BadRequest in help_button: {e}")
         pass
 
 
