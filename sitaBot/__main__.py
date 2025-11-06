@@ -428,11 +428,11 @@ def help_button(update, context):
             if module.lower() in HELPABLE:
                 mod_obj = HELPABLE[module.lower()]
                 styled_name = to_styled_font(mod_obj.__mod_name__)
-                text = f"```\n❖ {styled_name} ❖```\n\n{mod_obj.__help__}\n\n**❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**"
+                text = f"<pre>\n❖ {styled_name} ❖</pre>\n\n{mod_obj.__help__}\n\n<b>❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » <a href='https://t.me/brahix'>𝐁𝐑𝐀𝐇𝐈𝐗</a></b>"
                 
                 query.message.edit_text(
                     text=text,
-                    parse_mode=ParseMode.MARKDOWN,
+                    parse_mode=ParseMode.HTML,
                     disable_web_page_preview=True,
                     reply_markup=InlineKeyboardMarkup(
                         [[InlineKeyboardButton(text="⬅️ ʙᴧᴄᴋ ⬅️", callback_data="help_back")]]
@@ -444,11 +444,11 @@ def help_button(update, context):
             category = category_match.group(1)
             
             category_titles = {
-                "cmd_management": "```\n❖ ᴄϻᴅ & ϻᴀηᴀɢєϻєηᴛ ϻσᴅυʟєs ❖```\n\n**ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs ⚙️**\n\n**❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**",
-                "management": "```\n❖ ϻᴀηᴀɢєϻєηᴛ ϻσᴅυʟєs ❖```\n\n**ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs ⚙️**\n\n**❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**",
-                "games": "```\n❖ ɢᴀϻєs & ғυη ϻσᴅυʟєs ❖```\n\n**ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs 🎮**\n\n**❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**",
-                "advanced": "```\n❖ ᴀᴅᴠᴀηᴄєᴅ ϻσᴅυʟєs ❖```\n\n**ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs 🔥**\n\n**❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**",
-                "cmd": "```\n❖ ᴄϻᴅ ϻσᴅυʟєs ❖```\n\n**ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs ⚙️**\n\n**❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » [𝆺𝅥⃝🎧×⃪͜‌ 𝐁 𝐑 𝐀 𝐇 𝐈 𝐗 ◡̈⃝⟶📻](https://t.me/brahix)**"
+                "cmd_management": "<pre>\n❖ ᴄϻᴅ & ϻᴀηᴀɢєϻєηᴛ ϻσᴅυʟєs ❖</pre>\n\n<b>ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs ⚙️</b>\n\n<b>❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » <a href='https://t.me/brahix'>𝐁𝐑𝐀𝐇𝐈𝐗</a></b>",
+                "management": "<pre>\n❖ ϻᴀηᴀɢєϻєηᴛ ϻσᴅυʟєs ❖</pre>\n\n<b>ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs ⚙️</b>\n\n<b>❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » <a href='https://t.me/brahix'>𝐁𝐑𝐀𝐇𝐈𝐗</a></b>",
+                "games": "<pre>\n❖ ɢᴀϻєs & ғυη ϻσᴅυʟєs ❖</pre>\n\n<b>ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs 🎮</b>\n\n<b>❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » <a href='https://t.me/brahix'>𝐁𝐑𝐀𝐇𝐈𝐗</a></b>",
+                "advanced": "<pre>\n❖ ᴀᴅᴠᴀηᴄєᴅ ϻσᴅυʟєs ❖</pre>\n\n<b>ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs 🔥</b>\n\n<b>❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » <a href='https://t.me/brahix'>𝐁𝐑𝐀𝐇𝐈𝐗</a></b>",
+                "cmd": "<pre>\n❖ ᴄϻᴅ ϻσᴅυʟєs ❖</pre>\n\n<b>ᴄʟɪᴄᴋ ση ᴧ ϻσᴅυʟє ᴛσ sєє ɪᴛs ᴄσϻϻᴧηᴅs ⚙️</b>\n\n<b>❖ 𝐏ᴏᴡᴇʀᴇᴅ 𝖡ʏ » <a href='https://t.me/brahix'>𝐁𝐑𝐀𝐇𝐈𝐗</a></b>"
             }
             
             text = category_titles.get(category, HELP_STRINGS)
@@ -456,7 +456,7 @@ def help_button(update, context):
             
             query.message.edit_text(
                 text=text,
-                parse_mode=ParseMode.MARKDOWN,
+                parse_mode=ParseMode.HTML,
                 disable_web_page_preview=True,
                 reply_markup=InlineKeyboardMarkup(buttons),
             )
